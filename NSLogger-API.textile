@@ -28,10 +28,10 @@ h2. Logger configuration
 
 ```objc
   void LoggerSetOptions(Logger *logger,
-                        BOOL logToConsole,
-  BOOL bufferLocallyUntilConnection,
-  BOOL browseBonjour,
-  BOOL browseOnlyLocalDomains);
+                         BOOL logToConsole,
+                         BOOL bufferLocallyUntilConnection,
+                         BOOL browseBonjour,
+                         BOOL browseOnlyLocalDomains);
 ```
 
 Change options for a logger:
@@ -56,4 +56,39 @@ Retrieve the default logger. If you only use one logger (the common case, it is 
 
 h2. Logging calls that use the default Logger
 
+```objc
+  void LogMessageCompat(NSString *format, ...);
+```
+
+Log a string to the default logger. This call is fully compatible with @NSLog()@.
+
+```objc
+  void LogMessage(NSString *domain, int level, NSString *format, ...);
+```
+
+Log a string to the default logger. Specifies a domain (can be *NULL*) and a level, for advanced filtering (i.e. log important messages to level 0, more debug info to level 1, etc).
+
+```objc
+  void LogData(NSString *domain, int level, NSData *data);
+```
+
+Log a binary data block to the default logger. Bytes and ASCII-equivalent characters will be fully displayed in the viewer application.
+
+```objc
+  void LogImageData(NSString *domain, int level, int width, int height, NSData *data);
+```
+
+Log an image to the default logger. You can provide the actual widht / height of the image, or use a different size to scale large images to a smaller representation in the viewer application. Data can be in any format supported by Cocoa, PNG is recommended.
+
+```objc
+  void LogStartBlock(NSString *format, ...);
+```
+
+_Don't use this function, grouped logging is currently evolving_
+
+```objc
+  void LogEndEndBlock();
+```
+
+_Don't use this function, grouped logging is currently evolving_
 
