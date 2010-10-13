@@ -1,0 +1,7 @@
+h1. NSLogger Wiki Home
+
+_NSLogger_ is a development and debugging aid tool that provides better logging that straight console logging, like is usually done during development. It has been built to allow developers instrument their code with lots of debugging information sent to the desktop viewer, and provides filtering tools for easy data-mining in huge log files.
+
+h2. Integrating NSLogger in your application
+
+* [[NSLogger API]]
