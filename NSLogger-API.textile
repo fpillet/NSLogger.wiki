@@ -28,7 +28,7 @@ h2. Logger configuration
 
 ```objc
   void LoggerSetOptions(Logger *logger,
-  BOOL logToConsole,
+                        BOOL logToConsole,
   BOOL bufferLocallyUntilConnection,
   BOOL browseBonjour,
   BOOL browseOnlyLocalDomains);
