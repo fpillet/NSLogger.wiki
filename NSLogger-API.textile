@@ -92,3 +92,16 @@ _Don't use this function, grouped logging is currently evolving_
 
 _Don't use this function, grouped logging is currently evolving_
 
+
+h2. Logging calls that target a specific logger
+
+All the functions above have a @..To()@ equivalent that allow targetting a specific logger, if you are using multiple loggers.
+
+```objc
+  void LogMessageCompatTo(Logger *logger, NSString *format, ...);
+  void LogMessageTo(Logger *logger, NSString *domain, int level, NSString *format, ...);
+  void LogDataTo(Logger *logger, NSString *domain, int level, NSData *data);
+  void LogImageDataTo(Logger *logger, NSString *domain, int level, int width, int height, NSData *data);
+  void LogStartBlockTo(Logger *logger, NSString *format, ...);
+  void LogEndBlockTo(Logger *logger);
+```
