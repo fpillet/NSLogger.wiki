@@ -27,7 +27,11 @@ Stop logging and disconnect from desktop viewer, if connected. This also stops t
 h2. Logger configuration
 
 ```objc
-  void LoggerSetOptions(Logger *logger, BOOL logToConsole, BOOL bufferLocallyUntilConnection, BOOL browseBonjour, BOOL browseOnlyLocalDomains);
+  void LoggerSetOptions(Logger *logger,
+  BOOL logToConsole,
+  BOOL bufferLocallyUntilConnection,
+  BOOL browseBonjour,
+  BOOL browseOnlyLocalDomains);
 ```
 
 Change options for a logger:
