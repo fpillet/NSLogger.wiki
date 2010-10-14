@@ -11,10 +11,10 @@ First and foremost, add the following files to your project:
 
 *2. Initialize NSLogger at application start*
 
-You'll need to initialize and start the logger once, preferably in your @-applicationDidFinishLaunchingWithOption:@ method (if you are developing an iOS application). Here is an example:
+You'll need to initialize and start the logger once, preferably in your @-application:didFinishLaunchingWithOptions:@ method (if you are developing an iOS application). Here is an example:
 
 ```objc
-- (void)applicationDidFinishLaunchingWithOptions:(NSDictionary *)options
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)options
 {
     LoggerStart(LoggerInit());
     ...
