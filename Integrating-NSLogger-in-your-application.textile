@@ -43,12 +43,12 @@ Here are some example macros. Note that we use variadic macros, which are a way 
 ```objc
  #ifdef DEBUG
     #define LOG_NETWORK(...)    LogMessage(@"network", __VA_ARGS__)
-    #define LOG_GENERAL(...)     LogMessage(@"general", __VA_ARGS__)
-    #define LOG_GRAPHICS(...)    LogMessage(@"graphics", __VA_ARGS__)
+    #define LOG_GENERAL(...)    LogMessage(@"general", __VA_ARGS__)
+    #define LOG_GRAPHICS(...)   LogMessage(@"graphics", __VA_ARGS__)
 #else
     #define LOG_NETWORK(...)    while(0){}
-    #define LOG_GENERAL(...)     while(0){}
-    #define LOG_GRAPHICS(...)    while(0){}
+    #define LOG_GENERAL(...)    while(0){}
+    #define LOG_GRAPHICS(...)   while(0){}
 #endif
 ```
 
