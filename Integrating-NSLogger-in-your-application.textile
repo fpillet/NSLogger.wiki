@@ -17,6 +17,7 @@ You'll need to initialize and start the logger once, preferably in your @-applic
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)options
 {
     LoggerStart(LoggerInit());
+    LogMessageCompat(@"Logger initialized, application starting");
     ...
 }
 ```
