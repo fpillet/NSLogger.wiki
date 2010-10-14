@@ -4,4 +4,5 @@ _NSLogger_ is a development and debugging aid tool that provides better logging 
 
 h3. Integrating NSLogger in your application
 
+* [[Integrating NSLogger in your application]]
 * [[NSLogger API]]
