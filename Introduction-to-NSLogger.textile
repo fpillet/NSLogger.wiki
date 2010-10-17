@@ -33,7 +33,7 @@ Every time your application starts, or creates and starts a new `Logger` instanc
 
 h3. Even more advanced: extensibility
 
-NSLogger has been design to be extensible in several directions:
+NSLogger has been designed to be extensible in several ways:
 * The data transfer protocol transmits binary encoded key-value data. Besides the regular keys the logger itself uses, you are free to customize the client side to add any custom data.
 * Combined with the above, the viewer could be customized to display your custom data in a completely different way. For example, let's say you develop a server on Mac OS X. You could leverage the NSLogger code to create a window that displays internal information about your server in real time, like the number of open connections, server load, cache information, etc.
 * Since NSLogger was designed to have clients separate from the viewer, your monitoring console can be on a separate machine on your network, or even in a remote location.
