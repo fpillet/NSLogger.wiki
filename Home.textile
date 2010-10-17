@@ -4,6 +4,10 @@ _NSLogger_ is a development and debugging aid tool that provides better logging 
 
 You can use the [[NSLogger API]] in both Mac OS X and iOS applications, it is the same for both platforms.
 
+h3. General information
+
+* [[Introduction to NSLogger]]
+
 h3. Instructions for use in your application
 
 * [[Integrating NSLogger in your application]]
