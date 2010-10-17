@@ -1,5 +1,7 @@
 h1. Integrating NSLogger in your application
 
+The [[NSLogger API]] can be used for both iOS (iPhone, iPad) and Mac desktop applications. The client code is the same, and compiles and run without modification on both platforms.
+
 h2. General guidelines
 
 *1. Add files to your project*
