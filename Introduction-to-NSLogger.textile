@@ -1,4 +1,4 @@
-h2. Logging as a debugging aid
+h3. Logging as a debugging aid
 
 Developping complex applications is hard. Your software goes through numerous execution paths, and it can sometimes be confusing to precisely understand how your software runs. This is particularly true of multi-threaded software, networking in general and applications with complex data models.
 
