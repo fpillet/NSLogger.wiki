@@ -16,9 +16,9 @@ h3. Categorize information
 
 To make your information easier to search, NSLogger lets you categorize it through the use of **tags**, and **levels**. A tag is meant to specify the general domain in your application the log gives information about (for example "graphics", "networking", "database", etc). Levels can be used to log more general information at lower levels, and much more data at higher levels.
 
-h3. Filter your logs
+h3. A view of your world
 
-NSLogger lets you create filters you'll use to quickly switch between different views of your data. You can multiple filters to aggregate them and view just the relevant information your need.
+NSLogger lets you create filters you'll use to quickly switch between different views of your data. You can multiple filters to aggregate them and view just the relevant information your need. To give you a sense of time lapse in your application, the time elapsed between each log message and the previous one (the _displayed_ one, if your display is currently being filtered) is shown by NSLogger.
 
 h3. Save, reload and share
 
