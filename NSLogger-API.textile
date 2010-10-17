@@ -64,9 +64,10 @@ Log a string to the default logger. This call is fully compatible with @NSLog()@
 
 ```objc
   void LogMessage(NSString *domain, int level, NSString *format, ...);
+  void LogMessage_va(NSString *domain, int level, NSString *format, va_list args);
 ```
 
-Log a string to the default logger. Specifies a domain (can be *NULL*) and a level, for advanced filtering (i.e. log important messages to level 0, more debug info to level 1, etc).
+Log a string to the default logger. Specifies a domain (can be *NULL*) and a level, for advanced filtering (i.e. log important messages to level 0, more debug info to level 1, etc). The _va variant takes a standard *va_list_* for the format arguments.
 
 ```objc
   void LogData(NSString *domain, int level, NSData *data);
@@ -100,6 +101,7 @@ All the functions above have a @..To()@ equivalent that allow targetting a speci
 ```objc
   void LogMessageCompatTo(Logger *logger, NSString *format, ...);
   void LogMessageTo(Logger *logger, NSString *domain, int level, NSString *format, ...);
+  void LogMessageTo_va(Logger *logger, NSString *domain, int level, NSString *format, va_list args);
   void LogDataTo(Logger *logger, NSString *domain, int level, NSData *data);
   void LogImageDataTo(Logger *logger, NSString *domain, int level, int width, int height, NSData *data);
   void LogStartBlockTo(Logger *logger, NSString *format, ...);
