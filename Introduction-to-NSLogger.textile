@@ -22,7 +22,7 @@ NSLogger lets you create filters you'll use to quickly switch between different 
 
 h3. Save, reload and share
 
-Each logged session can be saved for later inspection. You can also send log sessions to coworkers if needed, which can be very useful in teamwork situations.
+Each logged session can be saved for later inspection. You can also send log sessions to coworkers if needed, which can be very useful in a teamwork context.
 
 h3. Advanced uses
 
