@@ -1,0 +1,5 @@
+h1. Integration with other products
+
+h3. LibComponentLogging
+
+Arne Harren provides a NSLogger client backend for his [[LibComponentLogging|http://0xc0.de/LibComponentLogging]] logging library. You'll use the [[LibComponentLogging-Core|http://github.com/aharren/LibComponentLogging-Core]] library, and the [[LibComponentLogging-NSLogger|http://github.com/aharren/LibComponentLogging-NSLogger]] backend.
