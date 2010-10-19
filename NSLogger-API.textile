@@ -24,7 +24,7 @@ Start the logging thread. From this point on, you can start using logging calls.
 Stop logging and disconnect from desktop viewer, if connected. This also stops the logging thread, and frees the @Logger*@ structure. When using only one logger (the common case), you don't really need to stop the logger before the application exits.
 
 
-h2. Logger configuration
+h2. Logger configuration (optional)
 
 ```objc
   void LoggerSetOptions(Logger *logger,
