@@ -2,20 +2,20 @@ h1. NSLogger API
 
 This page documents the client side NSLogger API you can use in your application
 
-h2. Logger initialization
+h2. Logger initialization (optional)
 
 ```objc
   Logger* LoggerInit();
 ```
 
-Initializes a new logger. You only need to do this once, unless you need multiple separate loggers. The first initialized logger becomes the default logger (you can change this by using @LoggerSetDefaultLogger()@)
+Initializes a new logger. This is optional, unless you need multiple separate loggers. The first initialized logger becomes the default logger (you can change this by using @LoggerSetDefaultLogger()@). If you don't call @LoggerInit@ / @LoggerStart@, the first call that tries to send a log will create a default logger for you.
 
 
 ```objc
   void LoggerStart(Logger *logger);
 ```
 
-Start the logging thread. From this point on, you can start using logging calls.
+Start the logging thread. From this point on, you can start using logging calls. Note that the @LoggerInit()@/@LoggerStart()@ pair is optional in most cases (unless you need multiple loggers).
 
 ```objc
   void LoggerStop(Logger *logger);
