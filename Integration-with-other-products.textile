@@ -2,7 +2,7 @@ h1. Integration with other products
 
 NSLogger can easily integrate with other products and log sources. The two approaches for this are:
 * Integrating the NSLogger Client code in software that sends log, to seamlessly connect with the NSLogger viewer,
-* Adding subclasses of `LoggerTransport`, `LoggerConnection` and `LoggerMessage` directly in the NSLogger viewer to support foreign log sources.
+* Adding subclasses of @LoggerTransport@, @LoggerConnection@ and @LoggerMessage@ directly in the NSLogger viewer to support foreign log sources.
 
 I'll happily help with both approaches, feel free to contact me.
 
