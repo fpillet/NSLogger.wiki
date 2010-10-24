@@ -11,7 +11,7 @@ First and foremost, add the following files to your project:
  * @LoggerClient.h@
  * @LoggerClient.m@
 
-Also, if your project does not already include it, add the framework @CFNetwork.framework@ to your project.
+Also, if your project does not already include it, add the frameworks @CFNetwork.framework@ and @SystemConfiguration.framework@ to your iOS or Mac OS X project.
 
 *2. Initialize NSLogger at application start*
 
