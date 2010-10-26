@@ -1,0 +1,16 @@
+h1. Building the NSLogger Mac OS X viewer application
+
+First, clone the NSLogger GIT repository:
+
+```sh
+$ git close git://github.com/fpillet/NSLogger.git
+```
+
+Make sure you install [[Brandon Walkin's BWToolkit IB Plugin|http://www.brandonwalkin.com/bwtoolkit]] on your Mac. It is recommended that you:
+* Download the pre-built BWToolkit (you won't need the source code at this point)
+* Unzip the archive
+* Copy the @BWToolkit.ibplugin@ file to your @~/Library/Application Support/Interface Builder 3.0/@ folder
+* Double-click the @BWToolkit.ibplugin@ file at this location. This will launch Interface Builder, and setup a reference to the plugin
+* Note that as explained in the BWToolkit release note, when you double-click the plugin, Interface Builder keeps a link to the plugin file (it does not copy it by itself) so you'd rather have the plugin in a location from which it won't move, like the aforementioned IB 3.0 folder in your home's Library folder.
+
+Once you're done, simply open the @NSLogger/Desktop Viewer/NSLogger.xcodeproj@ project, then Build & Run it.
