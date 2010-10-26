@@ -26,10 +26,11 @@ Each logged session can be saved for later inspection. You can also send log ses
 
 h3. Advanced uses
 
-Every time your application starts, or creates and starts a new @Logger*@ instance, the viewer opens a new window and displays the information sent through this logger. There are benefits to this approach. You could, for example (_NSLogger_ has been created with these scenarios in mind):
+Every time your application starts, or creates and starts a new @Logger*@ instance, the viewer opens a new window and displays the information sent through this logger. There are benefits to this approach. You can, for example (_NSLogger_ has been created with these scenarios in mind):
 
  * Use the default logger for debugging, and through the use of macros and conditional compilation, turn debug logging off for release builds,
- * Instrument your code to use a logger you instantiate on demand, in a release build. Combined with the upcoming ability to connect to the viewer remotely over the internet, this lets you distribute builds to testers or even customers, that have the capacity to connect directly to your viewer when running. One of the potential uses is live troubleshooting of issues in software running at remote locations.
+ * Instrument your code to use a logger you instantiate on demand, in a release build. Combined with the ability to connect to the viewer remotely over the internet, this lets you distribute builds to testers or even customers, that have the capacity to connect directly to your viewer when running. One of the potential uses is live troubleshooting of issues in software running at remote locations.
+ * Buffer logs to a file that you can later transmit to a server. The _NSLogger_ desktop viewer can read this raw file (provided that is has the @.rawnsloggerdata@ extension).
 
 h3. Even more advanced: extensibility
 
