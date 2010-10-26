@@ -16,4 +16,4 @@ h3. Instructions for use in your application
 
 h3. Desktop viewer
 
-* [[Building the NSLogger Mac OS X viewer application]]
+* [[Building the NSLogger viewer]] on Mac OS X
