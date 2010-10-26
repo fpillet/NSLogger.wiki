@@ -2,10 +2,12 @@ h1. Building the NSLogger Mac OS X viewer application
 
 h4. 1. Clone the NSLogger GIT repository:
 
+ 
 ```sh
-$ git close git://github.com/fpillet/NSLogger.git
+$ git clone git://github.com/fpillet/NSLogger.git
 ```
 
+ 
 h4. 2. Install the BWToolkit Interface Builder plugin if you don't have it
 
 Make sure you install [[Brandon Walkin's BWToolkit IB Plugin|http://www.brandonwalkin.com/bwtoolkit]] on your Mac. It is recommended that you:
