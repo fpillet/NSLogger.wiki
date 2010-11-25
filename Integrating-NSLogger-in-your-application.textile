@@ -47,9 +47,9 @@ Here are some example macros. Note that we use variadic macros, which are a way 
 
 ```objc
  #ifdef DEBUG
-    #define LOG_NETWORK(...)    LogMessage(@"network", __VA_ARGS__)
-    #define LOG_GENERAL(...)    LogMessage(@"general", __VA_ARGS__)
-    #define LOG_GRAPHICS(...)   LogMessage(@"graphics", __VA_ARGS__)
+    #define LOG_NETWORK(level, ...)    LogMessage(@"network", level, __VA_ARGS__)
+    #define LOG_GENERAL(level, ...)    LogMessage(@"general", level, __VA_ARGS__)
+    #define LOG_GRAPHICS(level, ...)   LogMessage(@"graphics", level, __VA_ARGS__)
 #else
     #define LOG_NETWORK(...)    while(0){}
     #define LOG_GENERAL(...)    while(0){}
@@ -69,3 +69,24 @@ Now it suddenly becomes very easy and straightforward to add debug-only traces t
 ```
 
 And no code at all will be emitted when building the Release build of your application.
+
+h2. Flushing all logs before a major failure
+
+It is common (and good) practice to use @assert()@ in your code to verify that important conditions are met. One drawback is that a failed assertion immediately aborts the application, and all logs that have not been transmitted to the viewer could be lost. You can use the @LoggerFlush()@ API to ensure that all logs have been transmitted. Here is an example of assert() macro redefinition that does the following (the LoggerFlush() API is available starting with NSLogger 1.0b7):
+
+ * Log a message to the console informing the developer that an assertion is going to fail
+ * Ensure that all logs have been transmitted, waiting (if needed) for a connection to the viewer to be acquired
+ * Finally fail the assertion
+
+```objc
+#if DEBUG && !defined(NDEBUG)
+	#undef assert
+	#if __DARWIN_UNIX03
+		#define	assert(e) \
+			(__builtin_expect(!(e), 0) ? (CFShow(CFSTR("assert going to fail, connect NSLogger NOW\n")), LoggerFlush(NULL,YES), __assert_rtn(__func__, __FILE__, __LINE__, #e)) : (void)0)
+	#else
+		#define assert(e)  \
+			(__builtin_expect(!(e), 0) ? (CFShow(CFSTR("assert going to fail, connect NSLogger NOW\n")), LoggerFlush(NULL,YES), __assert(#e, __FILE__, __LINE__)) : (void)0)
+	#endif
+#endif
+```
