@@ -34,7 +34,7 @@ You can now use all the NSLogger API calls to log text, images and data. Take ad
 - (void)sendData:(NSData *)data toServer:(NSURL *)aURL
 {
     LogMessage(@"network", 0, @"Going to send data to %@", aURL);
-    LogMessage(@"network", 1, @"-> data=%@", data);
+    LogData(@"network", 1, data);
     ...
 }
 ```
