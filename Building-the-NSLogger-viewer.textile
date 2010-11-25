@@ -20,3 +20,6 @@ Make sure you install [[Brandon Walkin's BWToolkit IB Plugin|http://www.brandonw
 h4. 3. Build and run.
 
 Once you're done, simply open the @NSLogger/Desktop Viewer/NSLogger.xcodeproj@ project, then Build & Run it.
+
+If Xcode complains about @BWToolkit.framework@ missing when linking NSLogger, configure your Xcode to build all products in a common build directory (in Xcode, open the Xcode Preferences > Building tab, then set "Place Build Products In:" to use a Customized Location). This issue will be fixed soon.
+
