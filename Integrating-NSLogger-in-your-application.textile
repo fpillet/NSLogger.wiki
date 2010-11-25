@@ -79,7 +79,7 @@ It is common (and good) practice to use @assert()@ in your code to verify that i
  * Finally fail the assertion
 
 ```objc
-#if DEBUG && !defined(NDEBUG)
+#if defined(DEBUG) && !defined(NDEBUG)
 	#undef assert
 	#if __DARWIN_UNIX03
 		#define	assert(e) \
