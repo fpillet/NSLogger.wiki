@@ -60,6 +60,18 @@ Now it suddenly becomes very easy and straightforward to add debug-only traces t
 
 And no code at all will be emitted when building the Release build of your application.
 
+h2. Alternative to defining a DEBUG preprocessor macro
+
+Andreas Linde suggested an alternative approach which allows testing for the compilation configuration in Xcode:
+
+ * Open your build settings (Project or Target)
+ * Choose *All Configurations*
+ * Search for *Preprocessor Macros Not Used in Precompiled Headers*
+ * Add a new value @CONFIGURATION_$(CONFIGURATION)@
+ 
+Now you can check in your code via @#ifdef CONFIGURATION_Debug@ where the text *Debug* is the actual name of the configuration you are using for the debug builds.
+
+
 h2. Flushing all logs before a major failure
 
 It is common (and good) practice to use @assert()@ in your code to verify that important conditions are met. One drawback is that a failed assertion immediately aborts the application, and all logs that have not been transmitted to the viewer could be lost. You can use the @LoggerFlush()@ API to ensure that all logs have been transmitted. Here is an example of assert() macro redefinition that does the following (the LoggerFlush() API is available starting with NSLogger 1.0b7):
