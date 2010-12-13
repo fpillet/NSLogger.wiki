@@ -11,21 +11,23 @@ h2. Sending logs (using the default logger)
 Log a string to the default logger. This call is fully compatible with @NSLog()@.
 
 ```objc
-  void LogMessage(NSString *domain, int level, NSString *format, ...);
-  void LogMessageF(const char *file, int line, const char *function, NSString *domain, int level, NSString *format, ...);
-  void LogMessage_va(NSString *domain, int level, NSString *format, va_list args);
+  void LogMessage(NSString *tag, int level, NSString *format, ...);
+  void LogMessageF(const char *file, int line, const char *function, NSString *tag, int level, NSString *format, ...);
+  void LogMessage_va(NSString *tag, int level, NSString *format, va_list args);
 ```
 
-Log a string to the default logger. Specifies a domain (can be *NULL*) and a level, for advanced filtering (i.e. log important messages to level 0, more debug info to level 1, etc). The @..F@ variant can report the file, line and/or function name the log call was originally made from. Typically, you'll use the standard @__FILE__@, @__LINE__@ and @__PRETTY_FUNCTION__@ compiler defines. The @.._va@ variant takes a standard **va_list_** for the format arguments.
+Log a string to the default logger. Specifies a tag (can be *nil*) and a level, for advanced filtering (i.e. log important messages to level 0, more debug info to level 1, etc). The @..F@ variant can report the file, line and/or function name the log call was originally made from. Typically, you'll use the standard @__FILE__@, @__LINE__@ and @__PRETTY_FUNCTION__@ compiler defines. The @.._va@ variant takes a standard **va_list** for the format arguments.
 
 ```objc
-  void LogData(NSString *domain, int level, NSData *data);
+  void LogData(NSString *tag, int level, NSData *data);
+  void LogDataF(const char *file, int line, const char *function, NSString *tag, int level, NSData *data);
 ```
 
 Log a binary data block to the default logger. Bytes and ASCII-equivalent characters will be fully displayed in the viewer application.
 
 ```objc
-  void LogImageData(NSString *domain, int level, int width, int height, NSData *data);
+  void LogImageData(NSString *tag, int level, int width, int height, NSData *data);
+  void LogImageDataF(const char *file, int line, const char *function, NSString *tag, int level, int width, int height, NSData *data);
 ```
 
 Log an image to the default logger. You can provide the actual widht / height of the image, or use a different size to scale large images to a smaller representation in the viewer application. Data can be in any format supported by Cocoa, PNG is recommended.
@@ -37,13 +39,24 @@ All the functions above have a @..To()@ equivalent that allow targetting a speci
 
 ```objc
   void LogMessageCompatTo(Logger *logger, NSString *format, ...);
-  void LogMessageTo(Logger *logger, NSString *domain, int level, NSString *format, ...);
-  void LogMessageTo_va(Logger *logger, NSString *domain, int level, NSString *format, va_list args);
-  void LogDataTo(Logger *logger, NSString *domain, int level, NSData *data);
-  void LogImageDataTo(Logger *logger, NSString *domain, int level, int width, int height, NSData *data);
-  void LogStartBlockTo(Logger *logger, NSString *format, ...);
-  void LogEndBlockTo(Logger *logger);
+  void LogMessageTo(Logger *logger, NSString *tag, int level, NSString *format, ...);
+  void LogMessageToF(Logger *logger, const char *file, int line, const char *function, NSString *tag, int level, NSString *format, ...);
+  void LogMessageTo_va(Logger *logger, NSString *tag, int level, NSString *format, va_list args);
+  void LogDataTo(Logger *logger, NSString *tag, int level, NSData *data);
+  void LogDataToF(Logger *logger, const char *file, int line, const char *function, NSString *tag, int level, NSData *data);
+  void LogImageDataTo(Logger *logger, NSString *tag, int level, int width, int height, NSData *data);
+  void LogImageDataToF(Logger *logger, const char *file, int line, const char *function, NSString *tag, int level, int width, int height, NSData *data);
 ```
+
+h2. Utility functions
+
+```objc
+  void LoggerFlush(Logger *logger, BOOL waitForConnection);
+```
+
+Ensure all the logs have been transmitted to the viewer, or written off to the buffer file. Call this function if you know your app is going
+to quit or crash (for example, as the result of a failed assertion). See [[Integrating NSLogger in your application]] for examples of an assert() macro
+redefinition that does exactly this.
 
 
 h2. Logger configuration (optional)
