@@ -2,7 +2,7 @@ h1. Building the NSLogger Mac OS X viewer application
 
 You may want to build NSLogger yourself if you're pulling updates from the git repository and/or want to modify NSLogger.
 
-h4. 1. Clone the NSLogger GIT repository:
+h2. 1. Clone the NSLogger GIT repository:
 
  
 ```sh
@@ -10,7 +10,7 @@ $ git clone git://github.com/fpillet/NSLogger.git
 ```
 
  
-h4. 2. Install the BWToolkit Interface Builder plugin if you don't have it
+h2. 2. Install the BWToolkit Interface Builder plugin if you don't have it
 
 Make sure you install [[Brandon Walkin's BWToolkit IB Plugin|http://www.brandonwalkin.com/bwtoolkit]] on your Mac. It is recommended that you:
 * Download the pre-built BWToolkit (you won't need the source code at this point)
@@ -19,7 +19,7 @@ Make sure you install [[Brandon Walkin's BWToolkit IB Plugin|http://www.brandonw
 * Double-click the @BWToolkit.ibplugin@ file at this location. This will launch Interface Builder, and setup a reference to the plugin
 * Note that as explained in the BWToolkit release note, when you double-click the plugin, Interface Builder keeps a link to the plugin file (it does not copy it by itself) so you'd rather have the plugin in a location from which it won't move, like the aforementioned IB 3.0 folder in your home's Library folder.
 
-h4. 3. Sign your code (one-time setup)
+h2. 3. Sign your code (one-time setup)
 
 This is optional, but strongly recommended. Signing the application will allow smooth operation of the SSL connections. If the application is not signed, two things will happen (if you have the Mac OS X firewall turned on, which everyone should):
 
@@ -44,7 +44,7 @@ This will automatically sign every build you make with your identity.
 
 For the time being, every time you update the project you'll have to redo the above steps. The NSLogger target has a pre-build step which checks whether a codesign identity has been set, and warns you if not. If you don't want to sign your code, you can just remove this step.
 
-h4. 4. Build and run.
+h2. 4. Build and run.
 
 Once you are done, simply open the @NSLogger/Desktop Viewer/NSLogger.xcodeproj@ project, then Build & Run it.
 
