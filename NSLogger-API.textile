@@ -16,7 +16,7 @@ Log a string to the default logger. This call is fully compatible with @NSLog()@
   void LogMessage_va(NSString *tag, int level, NSString *format, va_list args);
 ```
 
-Log a string to the default logger. Specifies a tag (can be *nil*) and a level, for advanced filtering (i.e. log important messages to level 0, more debug info to level 1, etc). The @..F@ variant can report the file, line and/or function name the log call was originally made from. Typically, you'll use the standard @__FILE__@, @__LINE__@ and @__PRETTY_FUNCTION__@ compiler defines. The @.._va@ variant takes a standard **va_list** for the format arguments.
+Log a string to the default logger. Specifies a tag (can be *nil*) and a level, for advanced filtering (i.e. log important messages to level 0, more debug info to level 1, etc). The @..F@ variant can report the file, line and/or function name the log call was originally made from. Typically, you'll use the standard @__FILE__@, @__LINE__@ and @__PRETTY_FUNCTION__@ compiler defines. The @.._va@ variant takes a standard *va_list* for the format arguments.
 
 ```objc
   void LogData(NSString *tag, int level, NSData *data);
@@ -75,11 +75,11 @@ h2. Logger configuration (optional)
 
 Change options for a logger (shortcut: pass *NULL* for the _logger_ parameter to set the default logger's options):
 
-* **kLoggerOption_LogToConsole** currently redirects traces to console (like *NSLog()*) instead of sending them over the wire. **Warning** the meaning of this option will change soon, allowing dual output of traces both to console and to the desktop viewer. This option is initially set to **0**.
-* **kLoggerOption_BufferLogsUntilConnection** determines whether the Logger stores traces in memory until a viewer connection is acquired. Initially set to **1**.
-* **kLoggerOption_BrowseBonjour** enables or disables Bonjour browsing to find the desktop viewer. You can disable Bonjour browsing when you are using a direct TCP/IP connection to a specific host. Initially set to **1**.
-* **kLoggerOption_BrowseOnlyLocalDomain** is a Bonjour browsing option that determines whether NSLogger should only look for loggers on the device's local Bonjour domain (*local.*) or look into all domains (i.e. MobileMe, etc). Initially set to **1**.
-* **kLoggerOption_UseSSL** enables SSL connections to the viewer. Note that when connecting to a host using direct TCP/IP, you should always turn this flag on, as the desktop viewer makes SSL mandatory for remote connections.
+* *kLoggerOption_LogToConsole* currently redirects traces to console (like *NSLog()*) instead of sending them over the wire. *Warning* the meaning of this option will change soon, allowing dual output of traces both to console and to the desktop viewer. This option is initially set to *0*.
+* *kLoggerOption_BufferLogsUntilConnection* determines whether the Logger stores traces in memory until a viewer connection is acquired. Initially set to *1*.
+* *kLoggerOption_BrowseBonjour* enables or disables Bonjour browsing to find the desktop viewer. You can disable Bonjour browsing when you are using a direct TCP/IP connection to a specific host. Initially set to *1*.
+* *kLoggerOption_BrowseOnlyLocalDomain* is a Bonjour browsing option that determines whether NSLogger should only look for loggers on the device's local Bonjour domain (*local.*) or look into all domains (i.e. MobileMe, etc). Initially set to *1*.
+* *kLoggerOption_UseSSL* enables SSL connections to the viewer. Note that when connecting to a host using direct TCP/IP, you should always turn this flag on, as the desktop viewer makes SSL mandatory for remote connections.
 
 ```objc
   void LoggerSetDefaultLogger(Logger *aLogger);
@@ -100,10 +100,12 @@ Retrieve the default logger. If you only use one logger (the common case, it is 
 Configure a logger (shortcut: pass *NULL* to configure the default logger) to connect to a specific host (hostname or IP address) and port. This can be handy when you want to remotely log traces, or when multiple developers are using NSLogger on the same network. Note that when defining a viewer host, connecting to the host will be tried prior to browsing the Bonjour network.
 
 ```objc
-  void LoggerSetupBonjour(Logger *aLogger, CFStringRef bonjourServiceName);
+  void LoggerSetupBonjour(Logger *aLogger, CFStringRef bonjourServiceType, CFStringRef bonjourServiceName);
 ```
 
 Refines the Bonjour configuration. Very useful in teamwork situations: on the viewer side, give a specific name to your Mac's NSLogger (in the Preferences). On the client, specify the same name as the @bonjourServiceName@. When the clients looks over Bonjour for a viewer to connect to, it will connect only to the one you specified, instead of taking the first available. This way, multiple viewers and client can be live on your network, and each developer will receive traces only from the application they are working on.
+
+The @bonjourServiceType@ parameter allows customizing the service type (it is by default "NSLogger" for unencrypted connections, and "NSLogger-SSL" for encrypted connections). We don't recommend changing the service type, as it requires changing it in the viewer source code as well. *Set this parameter to NULL*.
 
 
 ```objc
