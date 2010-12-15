@@ -12,7 +12,7 @@ h3. General information
 h3. Instructions for use in your application
 
 * [[Integrating NSLogger in your application]] (iOS and Mac OS X apps)
-* [[NSLogger API]]
+* *[[NSLogger API]]*
 
 h3. Desktop viewer
 
