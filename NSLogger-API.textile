@@ -32,6 +32,11 @@ Log a binary data block to the default logger. Bytes and ASCII-equivalent charac
 
 Log an image to the default logger. You can provide the actual widht / height of the image, or use a different size to scale large images to a smaller representation in the viewer application. Data can be in any format supported by Cocoa, PNG is recommended.
 
+```objc
+  void LogMarker(NSString *text);
+```
+
+Add a marker line in the log flow. Markers are centered text cells with a specific background that differentiate them from regular log entries. You can use this to mark important steps in the execution of your application. In the desktop viewer, you can directly jump to any marker 
 
 h2. Sending logs using a specific logger (advanced)
 
@@ -46,6 +51,7 @@ All the functions above have a @..To()@ equivalent that allow targetting a speci
   void LogDataToF(Logger *logger, const char *file, int line, const char *function, NSString *tag, int level, NSData *data);
   void LogImageDataTo(Logger *logger, NSString *tag, int level, int width, int height, NSData *data);
   void LogImageDataToF(Logger *logger, const char *file, int line, const char *function, NSString *tag, int level, int width, int height, NSData *data);
+  void LogMarkerTo(Logger *logger, NSString *text);
 ```
 
 h2. Utility functions
