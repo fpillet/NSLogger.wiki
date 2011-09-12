@@ -92,3 +92,16 @@ It is common (and good) practice to use @assert()@ in your code to verify that i
     #endif
 #endif
 ```
+
+h2. Compatibility with Garbage Collection and ARC
+
+NSLogger is compatible with GC (Garbage Collected) run environments on the desktop. The code is not written to use the new ARC  (automatic reference counting) feature that is currently under NDA, although you can easily turn ARC off for NSLogger's @LoggerClient.m@ file only:
+
+* In Xcode 4.2 or later, select the target in your project that use NSLogger,
+* In the *Build Phases* pane, expand the *Compile Sources* build phase,
+* Locate the @LoggerClient.m@ file in the list,
+* In the *Compiler Flags* column, add this compile-time option for LoggerClient.m: @-fobjc-no-arc@
+
+This turns off ARC compilation for LoggerClient.m only, while staying completely compatible with the rest of your application.
+
+
