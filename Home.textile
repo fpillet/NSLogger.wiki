@@ -11,7 +11,12 @@ h3. General information
 
 h3. Instructions for use in your application
 
-* [[Integrating NSLogger in your application]] (iOS and Mac OS X apps)
+* *[[Integrating NSLogger in your application]]* (iOS and Mac OS X apps)
+** _General Guidelines_
+** _Use macros efficiently_
+** _Alternative to defining a DEBUG preprocessor macro_
+** _Flushing all logs before a major failure_
+** _Compatibility with Garbage Collection and ARC_
 * *[[NSLogger API]]*
 
 h3. Desktop viewer
