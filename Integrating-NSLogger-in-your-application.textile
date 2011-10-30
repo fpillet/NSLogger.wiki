@@ -95,4 +95,7 @@ It is common (and good) practice to use @assert()@ in your code to verify that i
 
 h2. Compatibility with Garbage Collection and ARC
 
-The NSLogger client code can be used in all run environments of the Apple platforms: iOS, Mac OS X (32 and 64 bits, with or without garbage collection). The code can be used and compiled in project using the new ARC compile-time feature. You have nothing to do - ARC mode detection is done by macros in the code. You will, however, need to cast parameters to @__bridge CFStringRef@ instead of simply @CFStringRef in the calls which take a @CFStringRef@ as parameter: @LoggerSetupBonjour()@, @LoggerSetViewerHost()@ and @LoggerSetBufferFile()@.
+The NSLogger client code can be used in all run environments of the Apple platforms: iOS, Mac OS X (32 and 64 bits, with or without garbage collection).
+
+The code can be used and compiled in project using the new ARC compile-time feature. You have nothing to do - ARC mode detection is done by macros in the code. You will, however, need to cast parameters to @__bridge CFStringRef@ instead of simply @CFStringRef@ in the calls which take a @CFStringRef@ as parameter: *LoggerSetupBonjour()*, *LoggerSetViewerHost()* and *LoggerSetBufferFile()*.
+
