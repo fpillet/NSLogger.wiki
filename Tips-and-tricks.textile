@@ -20,3 +20,16 @@ To have NSLogger getting started too when your app gets started just enter 'Edit
 <pre><code>open -g -a NSLogger</code></pre>
 
 If you want to start not only for specific projects you may want to have a look at the very powerful 'Behaviours'.
+
+h3. Working in a team with multiple loggers
+
+When working in a team you need to take care that logs would be transmitted only to your machine. To set everything up:
+* Add <pre><code>LOGGER_TARGET=@\"$(USER)\"</code></pre> to the 'Preprocessor Macros' in the project's build settings. Make sure to add it only for debug mode. It creates a constant @LOGGER_TARGET@ that contains your current (short) username.
+
+* Add these lines in @application:didFinishLaunchingWithOptions:@:
+<pre><code>#ifdef LOGGER_TARGET
+    LoggerSetupBonjour(NULL, NULL, (CFStringRef)LOGGER_TARGET);
+#endif</code></pre>
+This configures the default logger to send messages to bonjour service named @LOGGER_TARGET@.
+
+* In the NSLogger application preferences set bonjour service name to your current username.
