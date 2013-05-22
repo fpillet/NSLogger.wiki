@@ -99,3 +99,19 @@ The NSLogger client code can be used in all run environments of the Apple platfo
 
 The code can be used and compiled in project using the new ARC compile-time feature. You have nothing to do - ARC mode detection is done by macros in the code. You will, however, need to cast parameters to @__bridge CFStringRef@ instead of simply @CFStringRef@ in the calls which take a @CFStringRef@ as parameter: *LoggerSetupBonjour()*, *LoggerSetViewerHost()* and *LoggerSetBufferFile()*.
 
+
+h2. Guaranteeing logs flush on application abort
+
+In some cases (i.e. running tests with or without failures, getting exceptions that trigger an exit() or abort(), etc) you may want to guarantee that all logs have been flushed to the desktop viewer. For this, you will have to setup an exit() handler using the unix `atexit()` or `atexit_b()` function:
+
+```objc
+#import <stdlib.h>
+
+int main(int argc, char *argv[])
+{
+    atexit_b(^{
+        LoggerFlush(NULL,YES);
+    });
+    // ... rest of your main() code here
+}
+```
