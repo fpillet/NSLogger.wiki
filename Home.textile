@@ -17,6 +17,7 @@ h3. Instructions for use in your application
 ** _Alternative to defining a DEBUG preprocessor macro_
 ** _Flushing all logs before a major failure_
 ** _Compatibility with Garbage Collection and ARC_
+** _Guaranteeing logs flush on application abort_
 * *[[NSLogger API]]*
 
 h3. Desktop viewer
