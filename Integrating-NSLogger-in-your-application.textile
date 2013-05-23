@@ -102,16 +102,4 @@ The code can be used and compiled in project using the new ARC compile-time feat
 
 h2. Guaranteeing logs flush on application abort
 
-In some cases (i.e. running tests with or without failures, getting exceptions that trigger an exit() or abort(), etc) you may want to guarantee that all logs have been flushed to the desktop viewer. For this, you will have to setup an exit() handler using the unix `atexit()` or `atexit_b()` function:
-
-```objc
-#import <stdlib.h>
-
-int main(int argc, char *argv[])
-{
-    atexit_b(^{
-        LoggerFlush(NULL,YES);
-    });
-    // ... rest of your main() code here
-}
-```
+NSLogger now installs an exit handler via atexit() and automatically flushes all connected loggers upon exit, guaranteeing that you see the last log messages issued.
