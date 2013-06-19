@@ -47,6 +47,11 @@ Here are some example macros. Note that we use variadic macros, which are a way 
 #endif
 ```
 
+minor suggestion:
+```objc
+#define LOG_GENERAL(...) LogMessageF(__FILE__,__LINE__,__FUNCTION__,[[NSString stringWithUTF8String:__FILE__] lastPathComponent],1,__VA_ARGS__)
+```
+
 Now it suddenly becomes very easy and straightforward to add debug-only traces to your application. The previous code example would become:
 
 ```objc
