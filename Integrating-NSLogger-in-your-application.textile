@@ -52,7 +52,9 @@ minor suggestion:
 #define LOG_GENERAL(...) LogMessageF(__FILE__,__LINE__,__FUNCTION__,[[NSString stringWithUTF8String:__FILE__] lastPathComponent],1,__VA_ARGS__)
 ```
 
-Now it suddenly becomes very easy and straightforward to add debug-only traces to your application. The previous code example would become:
+Now it suddenly becomes very easy and straightforward to add debug-only traces to your application. All you need to do is import the header file or add it to prefix.pch file. Make sure LoggerClient.h is also imported.
+
+The previous code example would now become:
 
 ```objc
 - (void)sendData:(NSData *)data toServer:(NSURL *)aURL
