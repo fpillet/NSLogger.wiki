@@ -2,7 +2,7 @@ h1. Using NSLogger in your frameworks and libraries
 
 If you are developing a framework or library, you may want to provide logging support (either for debug builds of the framework / library, or for special cases in release builds). The problem would be that you would introduce another dependency on NSLogger itself and require the client application to link with it.
 
-A smarter approach would be to use NSLogger *if it has been linked into the application*, and otherwise go for regular NSLog. This way you can take advantage of the advanced features of NSLogger while developing your code, and if the client application uses NSLogger itself, inject your logs in the app's log flow. This is a much better experience for the application developer.
+A smarter approach would be to use NSLogger *if it has been linked into the application*, and otherwise go for regular @NSLog@. This way you can take advantage of the advanced features of NSLogger while developing your code, and if the client application uses NSLogger itself, inject your logs in the app's log flow. This is a much better experience for the application developer.
 
 h2. Suggested approach
 
@@ -20,9 +20,9 @@ The idea is that your framework / library code will contain one or more entry po
 Here is an example function that your code should use instead of calling @LogMessageF@:
 
 ```objc
-/* This code provides a logging function you can use from within frameworks. When using the framework
- * with a client application, the code will either use NSLogger if it is linked in the application,
- * or go with a regular NSLog() call
+/* This code provides a logging function you can use from within frameworks.
+ * When using the framework with a client application, the code will either
+ * use NSLogger if it is linked in the application, or go with a regular NSLog() call
  *
  * Helpful to provide debug versions of frameworks that can take advantage of NSLogger.
  *
@@ -33,29 +33,28 @@ Here is an example function that your code should use instead of calling @LogMes
 #import <dlfcn.h>
 #import <Foundation/Foundation.h>
 
-typedef void (*LogMessageF_func)(const char *file, int line, const char *function, NSString *tag, int level, NSString * const format, va_list args);
+typedef void (*LogMessageF_func)(const char *file, int line, const char *function,
+                                 NSString *tag, int level, NSString * const format,
+                                 va_list args);
 
 void FrameworkLog(const char *file, int line, const char *function, NSString *tag, int level, ...)
 {
-	static LogMessageF_func logFunc;
-	static dispatch_once_t once;
-	dispatch_once(&once, ^{
-		logFunc = dlsym(RTLD_DEFAULT, "LogMessageF_va");
-	});
+  static LogMessageF_func logFunc;
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    logFunc = dlsym(RTLD_DEFAULT, "LogMessageF_va");
+  });
 
-	va_list args;
-	va_start(args, level);
-	NSString * format = va_arg(args, NSString *);
-	if (logFunc)
-	{
-		// we know that this symbol exists, so we can safely call it
-		logFunc(file, line, function, tag, level, format, args);
-	}
-	else
-	{
-		NSLog(@"[%@] %@", tag ?: @"SMA", [[NSString alloc] initWithFormat:format arguments:args]);
-	}
-	va_end(args);
+  va_list args;
+  va_start(args, level);
+  NSString * format = va_arg(args, NSString *);
+  if (logFunc) {
+    // we know that this symbol exists, so we can safely call it
+    logFunc(file, line, function, tag, level, format, args);
+  } else {
+    NSLog(@"[%@] %@", tag, [[NSString alloc] initWithFormat:format arguments:args]);
+  }
+  va_end(args);
 }
 ```
 
