@@ -19,6 +19,7 @@ h3. Instructions for use in your application
 ** _Compatibility with Garbage Collection and ARC_
 ** _Guaranteeing logs flush on application abort_
 * *[[NSLogger API]]*
+* [[Using NSLogger in frameworks & libraries]]
 
 h3. Desktop viewer
 
