@@ -82,11 +82,7 @@ h2. Logger configuration (optional)
 
 Change options for a logger (shortcut: pass *NULL* for the _logger_ parameter to set the default logger's options):
 
-<<<<<<< HEAD
-* *kLoggerOption_LogToConsole* currently redirects traces to console (like *NSLog()*) instead of sending them over the wire. This option is initially set to *0*.
-=======
 * *kLoggerOption_LogToConsole* currently redirects traces to console (like *NSLog()*). Since version 1.5, NSLogger can now both log to system console and send the logs over the wire. This option is initially set to *0*. Note that this option is mutually exclusive with @kLoggerOption_CaptureSystemConsole@: if you elect to log to console, capturing the system console is automatically disabled.
->>>>>>> 4286c0f5a074bdbfd82ed87def642d415a876f97
 * *kLoggerOption_BufferLogsUntilConnection* determines whether the Logger stores traces in memory until a viewer connection is acquired. Initially set to *1*.
 * *kLoggerOption_BrowseBonjour* enables or disables Bonjour browsing to find the desktop viewer. You can disable Bonjour browsing when you are using a direct TCP/IP connection to a specific host. Initially set to *1*.
 * *kLoggerOption_BrowseOnlyLocalDomain* is a Bonjour browsing option that determines whether NSLogger should only look for loggers on the device's local Bonjour domain (*local.*) or look into all domains (i.e. MobileMe, etc). Initially set to *1*.
