@@ -17,7 +17,7 @@ h2. Conditionalize logging according to NSLogger detected presence
 
 The idea is that your framework / library code will contain one or more entry points, depending on the number of NSLogger APIs you want to use, and either use the NSLogger functions if they have been linked in, or go for NSLog if they are missing.
 
-Here is an example function that your code should use instead of calling @LogMessageF@:
+Here is an example function (using ARC) that your code should use instead of calling @LogMessageF@:
 
 ```objc
 /* This code provides a logging function you can use from within frameworks.
