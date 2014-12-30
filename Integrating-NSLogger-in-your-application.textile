@@ -47,7 +47,14 @@ Here are some example macros. Note that we use variadic macros, which are a way 
 #endif
 ```
 
-Now it suddenly becomes very easy and straightforward to add debug-only traces to your application. The previous code example would become:
+minor suggestion:
+```objc
+#define LOG_GENERAL(...) LogMessageF(__FILE__,__LINE__,__FUNCTION__,[[NSString stringWithUTF8String:__FILE__] lastPathComponent],1,__VA_ARGS__)
+```
+
+Now it suddenly becomes very easy and straightforward to add debug-only traces to your application. All you need to do is import the header file or add it to prefix.pch file. Make sure LoggerClient.h is also imported.
+
+The previous code example would now become:
 
 ```objc
 - (void)sendData:(NSData *)data toServer:(NSURL *)aURL
@@ -74,7 +81,7 @@ Now you can check in your code via @#ifdef CONFIGURATION_Debug@ where the text *
 
 h2. Flushing all logs before a major failure
 
-It is common (and good) practice to use @assert()@ in your code to verify that important conditions are met. One drawback is that a failed assertion immediately aborts the application, and all logs that have not been transmitted to the viewer could be lost. You can use the @LoggerFlush()@ API to ensure that all logs have been transmitted. Here is an example of assert() macro redefinition that does the following (the LoggerFlush() API is available starting with NSLogger 1.0b7):
+It is common (and good) practice to use @assert()@ in your code to verify that important conditions are met. One drawback is that a failed assertion immediately aborts the application, and all logs that have not been transmitted to the viewer could be lost. You can use the @LoggerFlush()@ API to ensure that all logs have been transmitted. Here is an example of assert() macro redefinition that does the following:
 
  * Log a message to the console informing the developer that an assertion is going to fail
  * Ensure that all logs have been transmitted, waiting (if needed) for a connection to the viewer to be acquired
@@ -92,3 +99,14 @@ It is common (and good) practice to use @assert()@ in your code to verify that i
     #endif
 #endif
 ```
+
+h2. Compatibility with Garbage Collection and ARC
+
+The NSLogger client code can be used in all run environments of the Apple platforms: iOS, Mac OS X (32 and 64 bits, with or without garbage collection).
+
+The code can be used and compiled in project using the new ARC compile-time feature. You have nothing to do - ARC mode detection is done by macros in the code. You will, however, need to cast parameters to @__bridge CFStringRef@ instead of simply @CFStringRef@ in the calls which take a @CFStringRef@ as parameter: *LoggerSetupBonjour()*, *LoggerSetViewerHost()* and *LoggerSetBufferFile()*.
+
+
+h2. Guaranteeing logs flush on application abort
+
+NSLogger now installs an exit handler via atexit() and automatically flushes all connected loggers upon exit, guaranteeing that you see the last log messages issued.

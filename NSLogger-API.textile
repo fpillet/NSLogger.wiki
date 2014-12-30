@@ -32,6 +32,11 @@ Log a binary data block to the default logger. Bytes and ASCII-equivalent charac
 
 Log an image to the default logger. You can provide the actual widht / height of the image, or use a different size to scale large images to a smaller representation in the viewer application. Data can be in any format supported by Cocoa, PNG is recommended.
 
+```objc
+  void LogMarker(NSString *text);
+```
+
+Add a marker line in the log flow. Markers are centered text cells with a specific background that differentiate them from regular log entries. You can use this to mark important steps in the execution of your application. In the desktop viewer, you can directly jump to any marker 
 
 h2. Sending logs using a specific logger (advanced)
 
@@ -46,6 +51,7 @@ All the functions above have a @..To()@ equivalent that allow targetting a speci
   void LogDataToF(Logger *logger, const char *file, int line, const char *function, NSString *tag, int level, NSData *data);
   void LogImageDataTo(Logger *logger, NSString *tag, int level, int width, int height, NSData *data);
   void LogImageDataToF(Logger *logger, const char *file, int line, const char *function, NSString *tag, int level, int width, int height, NSData *data);
+  void LogMarkerTo(Logger *logger, NSString *text);
 ```
 
 h2. Utility functions
@@ -67,7 +73,8 @@ h2. Logger configuration (optional)
     kLoggerOption_BufferLogsUntilConnection  = 0x02,
     kLoggerOption_BrowseBonjour              = 0x04,
     kLoggerOption_BrowseOnlyLocalDomain      = 0x08,
-    kLoggerOption_UseSSL                     = 0x10
+    kLoggerOption_UseSSL                     = 0x10,
+    kLoggerOption_CaptureSystemConsole       = 0x20
   };
 
   void LoggerSetOptions(Logger *logger, uint32_t flags);
@@ -75,11 +82,16 @@ h2. Logger configuration (optional)
 
 Change options for a logger (shortcut: pass *NULL* for the _logger_ parameter to set the default logger's options):
 
+<<<<<<< HEAD
 * *kLoggerOption_LogToConsole* currently redirects traces to console (like *NSLog()*) instead of sending them over the wire. This option is initially set to *0*.
+=======
+* *kLoggerOption_LogToConsole* currently redirects traces to console (like *NSLog()*). Since version 1.5, NSLogger can now both log to system console and send the logs over the wire. This option is initially set to *0*. Note that this option is mutually exclusive with @kLoggerOption_CaptureSystemConsole@: if you elect to log to console, capturing the system console is automatically disabled.
+>>>>>>> 4286c0f5a074bdbfd82ed87def642d415a876f97
 * *kLoggerOption_BufferLogsUntilConnection* determines whether the Logger stores traces in memory until a viewer connection is acquired. Initially set to *1*.
 * *kLoggerOption_BrowseBonjour* enables or disables Bonjour browsing to find the desktop viewer. You can disable Bonjour browsing when you are using a direct TCP/IP connection to a specific host. Initially set to *1*.
 * *kLoggerOption_BrowseOnlyLocalDomain* is a Bonjour browsing option that determines whether NSLogger should only look for loggers on the device's local Bonjour domain (*local.*) or look into all domains (i.e. MobileMe, etc). Initially set to *1*.
 * *kLoggerOption_UseSSL* enables SSL connections to the viewer. Note that when connecting to a host using direct TCP/IP, you should always turn this flag on, as the desktop viewer makes SSL mandatory for remote connections.
+* *kLoggerOption_CaptureSystemConsole* enables capturing the `stdout` and `stderr` output and logging them to the desktop viewer with appropriate tags. This option is initially set to *0*.
 
 ```objc
   void LoggerSetDefaultLogger(Logger *aLogger);
