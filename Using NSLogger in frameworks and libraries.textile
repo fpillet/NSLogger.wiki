@@ -15,7 +15,9 @@ To use this compilation mode, the application developer can either:
 
 h2. Conditionalize logging according to NSLogger detected presence
 
-The idea is that your framework / library code will contain one or more entry points, depending on the number of NSLogger APIs you want to use, and either use the NSLogger functions if they have been linked in, or go for NSLog if they are missing.
+The idea is that your framework / library code will contain one or more entry points, depending on the number of NSLogger APIs you want to use, and either use the NSLogger functions if they have been linked in, or go for @NSLog@ if they are missing.
+
+To do this, we can use the dynamic linker's @dlsym()@ function to obtain the address of the NSLogger functions we want to use. Since looking up symbols dynamically doesn't trigger the linker into keep them at link time in the final product, this is why we have to use the @NoStrip@ variant above.
 
 Here is an example function (using ARC) that your code should use instead of calling @LogMessageF@:
 
