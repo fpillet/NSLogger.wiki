@@ -1,6 +1,6 @@
 h3. Logging as a debugging aid
 
-Developping complex applications is hard. Your software goes through numerous execution paths, and it can sometimes be confusing to precisely understand how your software runs. This is particularly true of multi-threaded software, networking in general and applications with complex data models where not only code paths but also execution timing can be crucial.
+Developing complex applications is hard. Your software goes through numerous execution paths, and it can sometimes be confusing to precisely understand how your software runs. This is particularly true of multi-threaded software, networking in general and applications with complex data models where not only code paths but also execution timing can be crucial.
 
 One way to better understand your code's behavior at runtime is to *log as much information as possible* about what internally happens in your software, when important changes happen, when unpredicted situations arise, and so on. Crawling through a mountain of log lines (the haystack) can make it difficult to find the precise bit of information (the needle) you're looking for.
 
